@@ -8,3 +8,10 @@ test('extracts the id from a standard watch URL', () => {
     'dQw4w9WgXcQ'
   );
 });
+
+test('extracts the id from a short youtu.be URL', () => {
+  assert.equal(
+    parseVideoId('https://youtu.be/9bZkp7q19f0'),
+    '9bZkp7q19f0'
+  );
+});
