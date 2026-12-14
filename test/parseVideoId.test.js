@@ -15,3 +15,7 @@ test('extracts the id from a short youtu.be URL', () => {
     '9bZkp7q19f0'
   );
 });
+
+test('returns null when the input is not a URL', () => {
+  assert.equal(parseVideoId('not a link'), null);
+});
