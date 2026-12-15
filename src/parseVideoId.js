@@ -1,7 +1,7 @@
 const VALID_HOSTS = new Set([
   'youtube.com',
   'www.youtube.com',
-  'm.youtube.com'
+  'm.youtube.com',
 ]);
 
 export function parseVideoId(url) {
@@ -9,7 +9,7 @@ export function parseVideoId(url) {
     const u = new URL(url);
 
     if (u.hostname === 'youtu.be') {
-      return u.pathname.slice(1);
+      return u.pathname.slice(1) || null;
     }
 
     if (!VALID_HOSTS.has(u.hostname)) {

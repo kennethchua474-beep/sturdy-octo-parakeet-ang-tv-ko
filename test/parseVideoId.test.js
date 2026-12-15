@@ -40,3 +40,7 @@ test('extracts the id from a shorts URL', () => {
     'aqz-KE-bpKQ'
   );
 });
+
+test('returns null when a youtu.be URL has no video ID', () => {
+  assert.equal(parseVideoId('https://youtu.be/'), null);
+});
