@@ -23,3 +23,8 @@ test('returns null when the input is not a URL', () => {
 test('returns null for a non-YouTube host', () => {
   assert.equal(parseVideoId('https://example.com/watch?v=dQw4w9WgXcQ'), null);
 });
+
+test('accepts youtube.com and m.youtube.com hosts', () => {
+  assert.equal(parseVideoId('https://youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(parseVideoId('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+});
