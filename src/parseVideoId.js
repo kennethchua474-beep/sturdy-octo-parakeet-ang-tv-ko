@@ -1,7 +1,7 @@
 const VALID_HOSTS = new Set([
-      'youtube.com',
-      'www.youtube.com',
-      'm.youtube.com'
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com'
 ]);
 
 export function parseVideoId(url) {
@@ -14,6 +14,10 @@ export function parseVideoId(url) {
 
     if (!VALID_HOSTS.has(u.hostname)) {
       return null;
+    }
+
+    if (u.pathname.startsWith('/shorts/')) {
+      return u.pathname.split('/').pop();
     }
 
     return u.searchParams.get('v');

@@ -33,3 +33,10 @@ test('rejects lookalike hosts', () => {
   assert.equal(parseVideoId('https://notyoutube.com/watch?v=dQw4w9WgXcQ'), null);
   assert.equal(parseVideoId('https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ'), null);
 });
+
+test('extracts the id from a shorts URL', () => {
+  assert.equal(
+    parseVideoId('https://www.youtube.com/shorts/aqz-KE-bpKQ'),
+    'aqz-KE-bpKQ'
+  );
+});
