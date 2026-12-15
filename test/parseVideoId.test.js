@@ -28,3 +28,8 @@ test('accepts youtube.com and m.youtube.com hosts', () => {
   assert.equal(parseVideoId('https://youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
   assert.equal(parseVideoId('https://m.youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
 });
+
+test('rejects lookalike hosts', () => {
+  assert.equal(parseVideoId('https://notyoutube.com/watch?v=dQw4w9WgXcQ'), null);
+  assert.equal(parseVideoId('https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ'), null);
+});
