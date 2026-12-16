@@ -65,3 +65,17 @@ test('returns null when a YouTube watch URL has an empty v parameter', () => {
     null
   );
 });
+
+test('extracts the ID from a watch URL with extra parameters', () => {
+  assert.equal(
+    parseVideoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s'),
+    'dQw4w9WgXcQ'
+  );
+});
+
+test('extracts the ID from a youtu.be URL with a timestamp', () => {
+  assert.equal(
+    parseVideoId('https://youtu.be/9bZkp7q19f0?t=30'),
+    '9bZkp7q19f0'
+  );
+});
