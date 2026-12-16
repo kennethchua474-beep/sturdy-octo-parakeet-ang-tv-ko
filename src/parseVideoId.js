@@ -17,10 +17,10 @@ export function parseVideoId(url) {
     }
 
     if (u.pathname.startsWith('/shorts/')) {
-      return u.pathname.split('/').pop();
+      return u.pathname.split('/').pop() || null;
     }
 
-    return u.searchParams.get('v');
+    return u.searchParams.get('v') || null;
   } catch {
     return null;
   }

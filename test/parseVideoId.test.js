@@ -44,3 +44,24 @@ test('extracts the id from a shorts URL', () => {
 test('returns null when a youtu.be URL has no video ID', () => {
   assert.equal(parseVideoId('https://youtu.be/'), null);
 });
+
+test('returns null when a YouTube Shorts URL has no video ID', () => {
+  assert.equal(
+    parseVideoId('https://www.youtube.com/shorts/'),
+    null
+  );
+});
+
+test('returns null when a YouTube watch URL has no v parameter', () => {
+  assert.equal(
+    parseVideoId('https://www.youtube.com/watch'),
+    null
+  );
+});
+
+test('returns null when a YouTube watch URL has an empty v parameter', () => {
+  assert.equal(
+    parseVideoId('https://www.youtube.com/watch?v='),
+    null
+  );
+});
