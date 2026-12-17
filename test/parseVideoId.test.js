@@ -79,3 +79,8 @@ test('extracts the ID from a youtu.be URL with a timestamp', () => {
     '9bZkp7q19f0'
   );
 });
+
+test('returns null when the id is not a valid video id', () => {
+    assert.equal(parseVideoId('https://www.youtube.com/watch?v=abc'), null);
+    assert.equal(parseVideoId('https://www.youtube.com/watch?v=hello%20world'), null);
+});

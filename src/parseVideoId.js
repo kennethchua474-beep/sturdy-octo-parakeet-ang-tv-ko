@@ -4,6 +4,7 @@ const VALID_HOSTS = new Set([
   'm.youtube.com',
 ]);
 
+const ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 export function parseVideoId(url) {
   try {
     const u = new URL(url);
@@ -18,8 +19,7 @@ export function parseVideoId(url) {
         id = u.searchParams.get('v');
       }
     }
-
-    return id || null;
+    return typeof id === 'string' && ID_PATTERN.test(id) ? id : null;
   } catch {
     return null;
   }
