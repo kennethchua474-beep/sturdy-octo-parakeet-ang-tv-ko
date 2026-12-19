@@ -17,3 +17,23 @@ test('converts seconds to seconds', () => {
 test('converts minutes to seconds', () => {
   assert.equal(parseDuration('PT10M'), 600);
 });
+
+test('converts hours, minutes and seconds', () => {
+    assert.equal(parseDuration('PT1H2M3S'), 3723);
+});
+
+test('converts hours to seconds', () => {
+    assert.equal(parseDuration('PT1H'), 3600);
+});
+
+test('returns null for an invalid duration', ()=> {
+    assert.equal(parseDuration('abc'), null);
+});
+
+test('returns null for a duration with no components', () => {
+    assert.equal(parseDuration('PT'), null);
+});
+
+test('returns 0 for a zero-second duration', () => {
+  assert.equal(parseDuration('PT0S'), 0);
+});
