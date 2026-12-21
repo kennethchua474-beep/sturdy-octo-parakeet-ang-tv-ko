@@ -37,3 +37,8 @@ test('returns null for a duration with no components', () => {
 test('returns 0 for a zero-second duration', () => {
   assert.equal(parseDuration('PT0S'), 0);
 });
+
+test('returns null when there is text around the duration', () => {
+  assert.equal(parseDuration('xPT10M'), null);
+  assert.equal(parseDuration('PT10Mjunk'), null);
+});
