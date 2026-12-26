@@ -12,3 +12,13 @@ test('returns the duration of a queue with one video', () => {
 
   assert.equal(totalDuration(queue), 1125);
 });
+
+test('returns the total duration of several videos', () => {
+  const tonight_wind_down = [
+    VIDEOS.clean_ui,
+    VIDEOS.cooking,
+    VIDEOS.sketching,
+  ];
+
+  assert.equal(totalDuration(tonight_wind_down), 2700);
+});

@@ -1,7 +1,3 @@
 export function totalDuration(queue) {
-  if (queue.length === 0) {
-    return 0;
-  }
-
-  return 1125;
+  return queue.reduce((total, video) => total + video.duration, 0);
 }
