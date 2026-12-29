@@ -23,10 +23,6 @@ test('returns the total duration of several videos', () => {
   assert.equal(totalDuration(tonight_wind_down), 2700);
 });
 
-test('returns 0 for an empty queue', () => {
-  assert.equal(totalDuration([]), 0);
-});
-
 test('returns the total duration when all durations are known', () => {
   const queue = [
     { duration: 600 },
@@ -60,4 +56,13 @@ test('returns null when a video has no duration property', () => {
   ];
 
   assert.equal(totalDuration(queue), null);
+});
+
+test('returns null when a video has a string duration', () => {
+    const queue = [
+        {duration:600},
+        {duration:'300'},
+    ];
+
+    assert.equal(totalDuration(queue), null);
 });

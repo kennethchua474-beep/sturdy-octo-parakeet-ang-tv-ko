@@ -1,5 +1,5 @@
 export function totalDuration(queue) {
-  if (queue.some(video => video.duration == null)) {
+  if (queue.some(video => !Number.isFinite(video.duration))){
     return null;
   }
 
